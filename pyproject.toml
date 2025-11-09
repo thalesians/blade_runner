@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blade-runner"
+version = "0.1.0"
+description = "Legally auditable experiment runner for git-based projects"
+authors = [{name = "Paul A. Bilokon", email = "paul@thalesians.com"}]
+requires-python = ">=3.9"
+readme = "README.md"
+license = {text = "MIT"}
+keywords = ["reproducibility", "experiments", "audit", "trading", "mlops"]
+
+# Optional extras for features that use non-stdlib deps
+[project.optional-dependencies]
+report-html = ["jinja2>=3.1"]
+pdf = ["weasyprint>=62"]
+s3 = ["boto3>=1.34"]
+
+[project.scripts]
+blade-runner = "blade_runner.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["blade_runner"]
+include-package-data = true
